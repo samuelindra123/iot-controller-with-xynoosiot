@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import Logo from "./Logo";
+import { LogIn } from "lucide-react";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -28,15 +29,15 @@ export default function Navbar() {
         <Link href="/" className="flex items-center gap-3 group">
           <Logo className="w-8 h-8 group-hover:scale-110 transition-transform duration-300" autoSpin={true} />
           <span className="font-bold text-lg tracking-widest text-white uppercase group-hover:text-gray-300 transition-colors">
-            xynoos
+            xynoos iot
           </span>
         </Link>
 
         <div className="hidden md:flex items-center gap-8">
            {[
-             { name: "Server", href: "#control-center" },
-             { name: "Inti Sistem", href: "#connectivity" },
-             { name: "Kontak", href: "#contact" },
+             { name: "Informasi", href: "/information" },
+             { name: "Pengembang", href: "/developer" },
+             { name: "Contact", href: "/contact" },
            ].map((item) => (
              <Link 
                key={item.name}
@@ -49,10 +50,12 @@ export default function Navbar() {
         </div>
 
         <Link 
-          href="#contact"
-          className="hidden md:flex items-center gap-2 border border-white/20 hover:bg-white text-white hover:text-black px-6 py-2 rounded-sm text-xs font-bold uppercase tracking-widest transition-all"
+          href="/login"
+          className="hidden md:flex items-center gap-2 px-6 py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-all relative group overflow-hidden bg-white/5 hover:bg-white/10 border border-white/10"
         >
-            <span>Hubungkan</span>
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-secondary/20 to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl" />
+            <span className="relative z-10 text-white group-hover:text-primary transition-colors">Login</span>
+            <LogIn className="w-4 h-4 text-white group-hover:text-primary transition-colors relative z-10" />
         </Link>
       </div>
     </motion.nav>

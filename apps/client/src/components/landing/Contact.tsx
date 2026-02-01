@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Mail, Github, ArrowRight } from "lucide-react";
+import Link from "next/link";
 import SectionWrapper from "./SectionWrapper";
 
 export default function Contact() {
@@ -24,15 +25,15 @@ export default function Contact() {
             </p>
 
             <div className="flex flex-col sm:flex-row justify-center gap-6">
-                <a 
-                   href="mailto:contact@xynoos.com"
+                <Link 
+                   href="/contact"
                    className="flex items-center justify-center gap-3 px-8 py-4 bg-white text-black font-bold hover:bg-gray-200 transition-colors rounded-sm min-w-[200px]"
                 >
                     <Mail size={18} />
                     <span>Hubungi Saya</span>
-                </a>
+                </Link>
 
-                <a 
+                <Link 
                    href="https://github.com/xynoos"
                    target="_blank"
                    className="flex items-center justify-center gap-3 px-8 py-4 border border-white/20 text-white font-medium hover:bg-white/5 transition-colors rounded-sm min-w-[200px]"
@@ -40,7 +41,7 @@ export default function Contact() {
                     <Github size={18} />
                     <span>GitHub</span>
                     <ArrowRight size={16} />
-                </a>
+                </Link>
             </div>
         </motion.div>
 
